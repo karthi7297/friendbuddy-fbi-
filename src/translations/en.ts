@@ -1,0 +1,18 @@
+export default {
+  hero: 'IS YOUR FRIEND ACTUALLY SUS?',
+  sub: 'Your bestie might be a snake. Someone definitely owes ₹500. And somebody is leaking secrets. Time to expose the truth.',
+  start: 'START INVESTIGATION 🔎',
+  how: 'HOW DOES IT WORK?',
+  namesTitle: 'WHO ARE WE INVESTIGATING?',
+  you: 'Suspect 01 nickname',
+  friend: 'Suspect 02 nickname',
+  startInv: 'START THE INVESTIGATION',
+  chooseType: 'PICK YOUR INVESTIGATION',
+  progress: 'Investigation {n}/10',
+  results: 'INVESTIGATION REPORT',
+  share: 'SHARE RESULT 📲',
+  download: 'DOWNLOAD RESULT 🖼️',
+  again: 'PLAY AGAIN 🎮',
+  another: 'TEST ANOTHER FRIEND 🔄',
+  disclaimer: 'Just a fun friendship game. Results are for entertainment only.',
+};

@@ -1,0 +1,18 @@
+export default {
+  hero: 'UNGA FRIEND REAAA SUS-A?',
+  sub: 'Dei, un friend innocent-ah theriyala. Snake-aa, ghost-aa, drama queen-aa? Investigation continue pannalama?',
+  start: 'INVESTIGATION START 🔎',
+  how: 'EPPADI WORK AAGUM?',
+  namesTitle: 'YARAI INVESTIGATE PANNA POROM?',
+  you: 'Suspect 01 per',
+  friend: 'Suspect 02 per',
+  startInv: 'INVESTIGATION START PANNU',
+  chooseType: 'CASE SELECT PANNU',
+  progress: 'Investigation {n}/10',
+  results: 'INVESTIGATION REPORT',
+  share: 'SHARE PANNU 📲',
+  download: 'SAVE PANNU 🖼️',
+  again: 'INNoru THADAVA 🎮',
+  another: 'VERE FRIEND TEST 🔄',
+  disclaimer: 'Idhu just fun friendship game. Results entertainment ku mattum.',
+};
