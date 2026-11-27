@@ -149,7 +149,7 @@ a { color: inherit; }
 .logo-mark {
   display: grid; place-items: center;
   width: 46px; height: 46px;
-  background: var(--pink); color: #fff;
+  background: var(--pink); color: var(--ink);
   border: 3px solid var(--cream);
   border-radius: 12px;
   box-shadow: 3px 3px 0 var(--lime);
@@ -468,6 +468,15 @@ a { color: inherit; }
 .trait-bar { height: 10px; border: 2px solid var(--ink); border-radius: 999px; background: var(--cream); overflow: hidden; margin: .5rem 0 .4rem; }
 .trait-bar i { display: block; height: 100%; background: var(--trait, var(--purple)); border-radius: 999px; }
 .trait-explain { margin: 0; font-size: .7rem; font-weight: 600; line-height: 1.3; opacity: .82; }
+
+/* ---------- homepage SEO content ---------- */
+.seo-section { background: var(--cream); border-top: 4px solid var(--ink); padding: clamp(3rem, 7vw, 5rem) clamp(1.1rem, 5vw, 3rem); }
+.seo-inner { max-width: 900px; margin: 0 auto; background: var(--paper); border: 4px solid var(--ink); border-radius: 20px; box-shadow: 10px 10px 0 var(--cyan); padding: clamp(1.4rem, 4vw, 2.6rem); transform: rotate(-.6deg); }
+.seo-inner h2 { font-size: clamp(1.8rem, 5vw, 3rem); text-transform: uppercase; margin: 1.2rem 0 1rem; line-height: 1.02; }
+.seo-inner p { font-size: clamp(.98rem, 2.2vw, 1.1rem); font-weight: 600; line-height: 1.65; margin: 0 0 1rem; }
+.seo-inner p:last-child { margin-bottom: 0; }
+.footer a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+.footer a:hover { color: var(--cyan); }
 
 /* ---------- viral result card (fixed 1080x1350 artboard) ---------- */
 .vc-shell { position: relative; width: 100%; }

@@ -34,7 +34,7 @@ function TopBar({ onHome }: { onHome: () => void }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <button className="logo" onClick={onHome} aria-label="Friendship FBI home">
+        <button className="logo" onClick={onHome} aria-label="FBI Friendship FBI home">
           <span className="logo-mark" aria-hidden="true">FBI</span>
           <span className="logo-text">Friendship <span>FBI</span></span>
         </button>
@@ -57,6 +57,8 @@ function Footer() {
     <footer className="footer">
       <div className="footer-row">
         <strong>Friendship FBI</strong>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about-friendship-fbi">About this quiz</a>
         <span>no friends were harmed (probably)</span>
         <span>made for chaos</span>
       </div>
@@ -128,7 +130,7 @@ function Home({ onStart }: { onStart: (you: string, friend: string) => void }) {
         </div>
       </div>
 
-      <section className="how-section">
+      <section className="how-section" id="how-it-works">
         <div className="section-head">
           <span className="sticker pink">HOW IT WORKS</span>
           <h2 className="display">THREE STEPS.<br />ZERO MERCY.</h2>
@@ -153,6 +155,23 @@ function Home({ onStart }: { onStart: (you: string, friend: string) => void }) {
             <h3>Get the receipts</h3>
             <p>One shareable verdict card about your friend. Screenshot it. Send it. Laugh.</p>
           </article>
+        </div>
+      </section>
+
+      <section className="seo-section" id="about-friendship-fbi">
+        <div className="seo-inner">
+          <span className="sticker cyan">ABOUT THE QUIZ</span>
+          <h2 className="display">A FUNNY FRIENDSHIP QUIZ FOR PEOPLE WHO KNOW TOO MUCH</h2>
+          <p>
+            Friendship FBI is a fun friendship quiz designed to investigate your best friend's habits, loyalty,
+            ghosting behaviour, drama level and funny secrets. Answer entertaining questions and discover whether
+            your bestie is a certified snake, loyal friend, ghost, drama king or partner in crime.
+          </p>
+          <p>
+            It is a best friend quiz, a friendship test and a friendship game all at once. Use this funny quiz for
+            friends to settle old debates, check someone's bestie quiz energy, or reveal a friend personality quiz
+            result that is way too specific. Generate your hilarious friendship result and share it with your friends.
+          </p>
         </div>
       </section>
     </div>
