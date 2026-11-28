@@ -37,11 +37,26 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://friendbuddy-fbi.vercel.app/#organization",
+            "name": "Friendship FBI",
+            "url": "https://friendbuddy-fbi.vercel.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://friendbuddy-fbi.vercel.app/#logo",
+              "url": "https://friendbuddy-fbi.vercel.app/apple-touch-icon.png",
+              "contentUrl": "https://friendbuddy-fbi.vercel.app/apple-touch-icon.png",
+              "width": 180,
+              "height": 180
+            }
+          },
+          {
             "@type": "WebSite",
             "@id": "https://friendbuddy-fbi.vercel.app/#website",
             "url": "https://friendbuddy-fbi.vercel.app/",
             "name": "Friendship FBI",
             "description": "A funny friendship quiz that investigates your best friend's habits, loyalty, ghosting behaviour, drama level and funny secrets.",
+            "publisher": { "@id": "https://friendbuddy-fbi.vercel.app/#organization" },
             "inLanguage": "en"
           },
           {

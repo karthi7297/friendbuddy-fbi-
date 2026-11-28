@@ -161,16 +161,14 @@ function Home({ onStart }: { onStart: (you: string, friend: string) => void }) {
       <section className="seo-section" id="about-friendship-fbi">
         <div className="seo-inner">
           <span className="sticker cyan">ABOUT THE QUIZ</span>
-          <h2 className="display">A FUNNY FRIENDSHIP QUIZ FOR PEOPLE WHO KNOW TOO MUCH</h2>
+          <h2 className="display">A FUNNY FRIENDSHIP QUIZ &amp; BEST FRIEND TEST FOR PEOPLE WHO KNOW TOO MUCH</h2>
           <p>
             Friendship FBI is a fun friendship quiz designed to investigate your best friend's habits, loyalty,
             ghosting behaviour, drama level and funny secrets. Answer entertaining questions and discover whether
             your bestie is a certified snake, loyal friend, ghost, drama king or partner in crime.
           </p>
           <p>
-            It is a best friend quiz, a friendship test and a friendship game all at once. Use this funny quiz for
-            friends to settle old debates, check someone's bestie quiz energy, or reveal a friend personality quiz
-            result that is way too specific. Generate your hilarious friendship result and share it with your friends.
+            It is a best friend quiz, a friendship test and a friendship game all at once. Treat it like a friend loyalty test with absolutely no legal standing, or a funny friendship test online you can finish in under two minutes. Use this funny quiz for friends to settle old debates, check someone's bestie quiz energy, or reveal a friend personality quiz result that is way too specific. Generate your hilarious friendship result and share it with your friends.
           </p>
         </div>
       </section>
