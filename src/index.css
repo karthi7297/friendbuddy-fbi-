@@ -9,9 +9,9 @@
   --lime: #CFFF3E;
   --orange: #FF7A1A;
   --cyan: #25D9F5;
-  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
-  --font-body: 'Space Grotesk', system-ui, sans-serif;
-  --font-marker: 'Permanent Marker', cursive;
+  --font-display: 'Bricolage Grotesque', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', 'Noto Sans Tamil', system-ui, sans-serif;
+  --font-marker: 'Permanent Marker', 'Noto Sans Tamil', cursive;
   color-scheme: light;
 }
 
@@ -481,7 +481,7 @@ a { color: inherit; }
 /* ---------- viral result card (fixed 1080x1350 artboard) ---------- */
 .vc-shell { position: relative; width: 100%; }
 .vc-scaler { width: 1080px; height: 1350px; transform-origin: top left; }
-.viral-card { position: relative; overflow: hidden; font-family: 'Bricolage Grotesque', 'Arial Black', Arial, sans-serif; }
+.viral-card { position: relative; overflow: hidden; font-family: 'Bricolage Grotesque', 'Noto Sans Tamil', 'Arial Black', Arial, sans-serif; }
 .vc-texture { position: absolute; inset: 0; background-size: 22px 22px; opacity: .18; pointer-events: none; }
 .vc-decor { position: absolute; font-family: var(--font-marker); font-weight: 400; opacity: .85; white-space: nowrap; pointer-events: none; z-index: 2; }
 .vc-top { position: absolute; top: 0; left: 0; right: 0; height: 76px; border-bottom: 4px solid; display: flex; align-items: center; justify-content: space-between; padding: 0 48px; font-weight: 800; font-size: 19px; letter-spacing: .05em; z-index: 3; }

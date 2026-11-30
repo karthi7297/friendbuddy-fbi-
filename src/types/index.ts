@@ -1,5 +1,7 @@
 export type Lang = 'en' | 'ta' | 'tanglish';
 
+export type Localized<T = string> = Record<Lang, T>;
+
 export interface Scores {
   snake: number;
   loyalty: number;
@@ -12,21 +14,21 @@ export interface Scores {
 }
 
 export interface QuestionOption {
-  label: string;
+  label: Localized;
   emoji: string;
   weights: Partial<Scores>;
 }
 
 export interface Question {
   id: string;
-  text: string;
+  text: Localized;
   type: 'choice';
   options: QuestionOption[];
 }
 
 export interface InvestigationType {
   id: string;
-  label: string;
+  label: Localized;
   emoji: string;
 }
 

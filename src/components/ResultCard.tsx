@@ -2,10 +2,13 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { TRAITS } from '../lib/scoring';
 import type { EvidenceItem } from '../lib/evidence';
 import type { Scores } from '../types';
+import { useLang } from '../lib/i18n';
 import { ClassificationArt, type ArtVariant } from './CardArt';
 
 export const CARD_W = 1080;
 export const CARD_H = 1350;
+
+const TAMIL_FONT = "'Noto Sans Tamil', 'Bricolage Grotesque', 'Arial Black', Arial, sans-serif";
 
 interface Theme {
   bg: string;
@@ -13,43 +16,17 @@ interface Theme {
   accent: string;
   accent2: string;
   paper: string;
-  tag: string;
-  decor: string[];
 }
 
 const THEMES: Record<ArtVariant, Theme> = {
-  snake: {
-    bg: '#0C2A16', ink: '#D9FF5A', accent: '#A8FF00', accent2: '#FF3D6E', paper: '#F4FFD6',
-    tag: 'SUSPICION DETECTED', decor: ['⚠️', '🐍', 'SUS?', '🔎', 'NO CAP'],
-  },
-  ghost: {
-    bg: '#1B1035', ink: '#EDE4FF', accent: '#B9A2FF', accent2: '#25D9F5', paper: '#F1ECFF',
-    tag: 'SIGNAL LOST', decor: ['👻', '...', '🫥', 'LAST SEEN', '✦'],
-  },
-  drama: {
-    bg: '#3A0B2A', ink: '#FFF0F6', accent: '#FF2E88', accent2: '#FFE14D', paper: '#FFE9F3',
-    tag: 'MAIN CHARACTER ALERT', decor: ['🎭', 'BOOM!', '⭐', '📺', 'DRAMA'],
-  },
-  money: {
-    bg: '#12351F', ink: '#FFF7CF', accent: '#FFD400', accent2: '#00D68F', paper: '#FFFBDD',
-    tag: 'FINANCIAL WARNING', decor: ['₹', '💸', 'DUE', '🪙', 'AUDIT'],
-  },
-  loyal: {
-    bg: '#0F3A4B', ink: '#FFFCE8', accent: '#25D9F5', accent2: '#CFFF3E', paper: '#F0FDFF',
-    tag: 'FRIENDSHIP VERIFIED', decor: ['💖', '✨', 'BESTIE', '🛡️', '100%'],
-  },
-  chaos: {
-    bg: '#2A0E4A', ink: '#FFF6E5', accent: '#FF7A1A', accent2: '#CFFF3E', paper: '#FFF1E0',
-    tag: 'CHAOS CONFIRMED', decor: ['⚡', '😂', 'WTF', '🌀', 'LOL'],
-  },
-  partner: {
-    bg: '#0B2B33', ink: '#E6FFFB', accent: '#00E0B8', accent2: '#FF5C8A', paper: '#E6FFFB',
-    tag: 'TWO IDIOTS. ONE PLAN.', decor: ['🤝', '02', '🕵️', '⚔️', 'GETAWAY'],
-  },
-  gossip: {
-    bg: '#33103A', ink: '#FFF0F6', accent: '#FF5CA8', accent2: '#FFE14D', paper: '#FFF0F8',
-    tag: 'SECRET BREACH', decor: ['📢', '👀', 'SAID WHO?', '🤫', 'LEAK'],
-  },
+  snake: { bg: '#0C2A16', ink: '#D9FF5A', accent: '#A8FF00', accent2: '#FF3D6E', paper: '#F4FFD6' },
+  ghost: { bg: '#1B1035', ink: '#EDE4FF', accent: '#B9A2FF', accent2: '#25D9F5', paper: '#F1ECFF' },
+  drama: { bg: '#3A0B2A', ink: '#FFF0F6', accent: '#FF2E88', accent2: '#FFE14D', paper: '#FFE9F3' },
+  money: { bg: '#12351F', ink: '#FFF7CF', accent: '#FFD400', accent2: '#00D68F', paper: '#FFFBDD' },
+  loyal: { bg: '#0F3A4B', ink: '#FFFCE8', accent: '#25D9F5', accent2: '#CFFF3E', paper: '#F0FDFF' },
+  chaos: { bg: '#2A0E4A', ink: '#FFF6E5', accent: '#FF7A1A', accent2: '#CFFF3E', paper: '#FFF1E0' },
+  partner: { bg: '#0B2B33', ink: '#E6FFFB', accent: '#00E0B8', accent2: '#FF5C8A', paper: '#E6FFFB' },
+  gossip: { bg: '#33103A', ink: '#FFF0F6', accent: '#FF5CA8', accent2: '#FFE14D', paper: '#FFF0F8' },
 };
 
 interface ResultCardProps {
@@ -82,9 +59,10 @@ export const ResultCard = forwardRef<HTMLDivElement, ResultCardProps>(function R
   { friend, investigator, scores, displayTitle, emoji, verdict, theme, evidence, caseNumber, date },
   ref,
 ) {
+  const { t, lang } = useLang();
   const shellRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
-  const t = THEMES[theme];
+  const palette = THEMES[theme];
 
   useEffect(() => {
     const el = shellRef.current;
@@ -102,53 +80,53 @@ export const ResultCard = forwardRef<HTMLDivElement, ResultCardProps>(function R
   return (
     <div ref={shellRef} className="vc-shell" style={{ height: CARD_H * scale }}>
       <div className="vc-scaler" style={{ transform: `scale(${scale})` }}>
-        <div ref={ref} className="viral-card" style={{ width: CARD_W, height: CARD_H, background: t.bg, color: t.ink }}>
-          <div className="vc-texture" style={{ backgroundImage: `radial-gradient(${t.ink} 1.6px, transparent 1.6px)` }} />
+        <div ref={ref} className="viral-card" style={{ width: CARD_W, height: CARD_H, background: palette.bg, color: palette.ink }}>
+          <div className="vc-texture" style={{ backgroundImage: `radial-gradient(${palette.ink} 1.6px, transparent 1.6px)` }} />
 
-          <div className="vc-top" style={{ borderBottomColor: t.ink }}>
+          <div className="vc-top" style={{ borderBottomColor: palette.ink }}>
             <div className="vc-brand">
-              <span className="vc-brand-mark" style={{ background: t.accent, color: t.bg, borderColor: t.ink }}>FBI</span>
-              <span>FRIENDSHIP FBI <i style={{ color: t.accent2 }}>// INVESTIGATION UNIT</i></span>
+              <span className="vc-brand-mark" style={{ background: palette.accent, color: palette.bg, borderColor: palette.ink }}>FBI</span>
+              <span>{t('cardBrand')} <i style={{ color: palette.accent2 }}>{t('cardUnit')}</i></span>
             </div>
-            <div className="vc-case-no">CASE #{caseNumber}</div>
+            <div className="vc-case-no">{t('caseNo', { n: caseNumber })}</div>
           </div>
 
-          <div className="vc-case-stamp" style={{ borderColor: t.accent, color: t.accent, boxShadow: `6px 6px 0 ${t.ink}` }}>
-            CASE CLOSED
+          <div className="vc-case-stamp" style={{ borderColor: palette.accent, color: palette.accent, boxShadow: `6px 6px 0 ${palette.ink}` }}>
+            {t('caseClosed')}
           </div>
 
-          <div className="vc-name-label" style={{ color: t.accent2 }}>SUSPECT UNDER INVESTIGATION</div>
-          <div className="vc-name" style={{ fontSize: nameSize, color: t.accent, textShadow: `6px 6px 0 ${t.ink}` }}>
+          <div className="vc-name-label" style={{ color: palette.accent2 }}>{t('suspectLabel')}</div>
+          <div className="vc-name" style={{ fontSize: nameSize, color: palette.accent, textShadow: `6px 6px 0 ${palette.ink}` }}>
             {friend}
           </div>
 
           <div className="vc-class">
-            <Burst color={t.accent2} ink={t.ink} />
+            <Burst color={palette.accent2} ink={palette.ink} />
             <div
               className="vc-class-plaque"
-              style={{ background: '#1B1035', borderColor: t.accent, boxShadow: `6px 6px 0 ${t.accent2}` }}
+              style={{ background: '#1B1035', borderColor: palette.accent, boxShadow: `6px 6px 0 ${palette.accent2}` }}
             >
               <div
                 className="vc-class-text"
-                style={{ color: '#FFFFFF', fontFamily: "'Bricolage Grotesque', 'Arial Black', Impact, sans-serif", fontWeight: 900, textShadow: '0 2px 0 rgba(0,0,0,.45)' }}
+                style={{ color: '#FFFFFF', fontFamily: TAMIL_FONT, fontWeight: 900, textShadow: '0 2px 0 rgba(0,0,0,.45)' }}
               >{displayTitle}</div>
             </div>
-            <span className="vc-class-emoji" style={{ borderColor: t.ink, background: t.accent, boxShadow: `5px 5px 0 ${t.ink}` }}>{emoji}</span>
+            <span className="vc-class-emoji" style={{ borderColor: palette.ink, background: palette.accent, boxShadow: `5px 5px 0 ${palette.ink}` }}>{emoji}</span>
           </div>
 
-          <div className="vc-art-frame" style={{ background: t.paper, borderColor: t.ink, boxShadow: `12px 12px 0 ${t.ink}` }}>
+          <div className="vc-art-frame" style={{ background: palette.paper, borderColor: palette.ink, boxShadow: `12px 12px 0 ${palette.ink}` }}>
             <ClassificationArt variant={theme} />
-            <div className="vc-art-tag" style={{ borderColor: t.ink, background: t.accent, color: t.bg }}>{t.tag}</div>
+            <div className="vc-art-tag" style={{ borderColor: palette.ink, background: palette.accent, color: palette.bg }}>{t(`tag_${theme}`)}</div>
           </div>
 
-          <div className="vc-verdict" style={{ background: t.paper, color: t.bg, borderColor: t.ink, boxShadow: `10px 10px 0 ${t.accent2}` }}>
-            <div className="vc-verdict-label" style={{ color: t.accent }}>THE VERDICT</div>
+          <div className="vc-verdict" style={{ background: palette.paper, color: palette.bg, borderColor: palette.ink, boxShadow: `10px 10px 0 ${palette.accent2}` }}>
+            <div className="vc-verdict-label" style={{ color: palette.accent }}>{t('verdictLabel')}</div>
             <div className="vc-verdict-text" style={{ fontSize: verdictSize }}>“{verdict}”</div>
           </div>
 
           <div className="vc-section-title" style={{ top: 735 }}>
-            <span style={{ color: t.accent2 }}>TRAIT SCAN // 08 SIGNALS</span>
-            <span style={{ color: t.accent }}>THE DAMAGE REPORT</span>
+            <span style={{ color: palette.accent2 }}>{t('traitScan')}</span>
+            <span style={{ color: palette.accent }}>{t('damageReport')}</span>
           </div>
 
           <div className="vc-trait-grid">
@@ -156,44 +134,44 @@ export const ResultCard = forwardRef<HTMLDivElement, ResultCardProps>(function R
               const value = scores[trait.key];
               const filled = Math.round(value / 10);
               return (
-                <div className="vc-trait" key={trait.key} style={{ borderColor: t.ink, background: 'rgba(255,255,255,.07)' }}>
+                <div className="vc-trait" key={trait.key} style={{ borderColor: palette.ink, background: 'rgba(255,255,255,.07)' }}>
                   <span className="vc-trait-icon" aria-hidden="true">{trait.emoji}</span>
-                  <span className="vc-trait-name">{trait.label}</span>
+                  <span className="vc-trait-name">{trait.label[lang]}</span>
                   <span className="vc-pixels">
                     {Array.from({ length: 10 }, (_, i) => (
-                      <i key={i} style={{ background: i < filled ? t.accent : 'rgba(255,255,255,.18)', borderColor: t.ink }} />
+                      <i key={i} style={{ background: i < filled ? palette.accent : 'rgba(255,255,255,.18)', borderColor: palette.ink }} />
                     ))}
                   </span>
-                  <b className="vc-trait-value" style={{ color: t.accent2 }}>{value}%</b>
+                  <b className="vc-trait-value" style={{ color: palette.accent2 }}>{value}%</b>
                 </div>
               );
             })}
           </div>
 
           <div className="vc-section-title" style={{ top: 990 }}>
-            <span style={{ color: t.accent2 }}>EXHIBITS A–C // WHAT {friend.toUpperCase()} ACTUALLY SAID</span>
-            <span style={{ color: t.accent }}>RECEIPTS</span>
+            <span style={{ color: palette.accent2 }}>{t('exhibits', { name: friend.toUpperCase() })}</span>
+            <span style={{ color: palette.accent }}>{t('receipts')}</span>
           </div>
 
           <div className="vc-evidence-grid">
             {evidence.map((item, i) => (
-              <div className="vc-note" key={i} style={{ background: i === 1 ? t.paper : '#FFFDF7', color: t.bg, borderColor: t.ink, boxShadow: `6px 6px 0 ${t.ink}`, transform: `rotate(${i === 0 ? -2 : i === 2 ? 2 : 0}deg)` }}>
-                <div className="vc-note-tag" style={{ background: t.accent, color: t.bg, borderColor: t.ink }}>{item.tag}</div>
+              <div className="vc-note" key={i} style={{ background: i === 1 ? palette.paper : '#FFFDF7', color: palette.bg, borderColor: palette.ink, boxShadow: `6px 6px 0 ${palette.ink}`, transform: `rotate(${i === 0 ? -2 : i === 2 ? 2 : 0}deg)` }}>
+                <div className="vc-note-tag" style={{ background: palette.accent, color: palette.bg, borderColor: palette.ink }}>{item.tag}</div>
                 <div className="vc-note-quote">{item.quote}</div>
                 <div className="vc-note-note">{item.note}</div>
               </div>
             ))}
           </div>
 
-          <div className="vc-final" style={{ borderColor: t.accent2, color: t.accent2 }}>
-            <span className="vc-final-badge" style={{ background: t.accent, color: t.bg, borderColor: t.ink, boxShadow: `4px 4px 0 ${t.ink}` }}>
-              VERIFIED {emoji}
+          <div className="vc-final" style={{ borderColor: palette.accent2, color: palette.accent2 }}>
+            <span className="vc-final-badge" style={{ background: palette.accent, color: palette.bg, borderColor: palette.ink, boxShadow: `4px 4px 0 ${palette.ink}` }}>
+              {t('verified', { emoji })}
             </span>
-            <span>INVESTIGATED BY {investigator.toUpperCase()} · {date}</span>
+            <span>{t('investigatedBy', { name: investigator.toUpperCase(), date })}</span>
           </div>
 
-          <div className="vc-bottom" style={{ color: t.ink, opacity: .72 }}>
-            FRIENDSHIPFBI.COM · NO FRIENDSHIPS WERE HARMED (PROBABLY) · SHARE THE CHAOS
+          <div className="vc-bottom" style={{ color: palette.ink, opacity: .72 }}>
+            {t('cardFooter')}
           </div>
         </div>
       </div>
